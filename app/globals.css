@@ -1,26 +1,48 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cor principal do casamento — altere aqui para mudar em todo o site */
+  --brand: #c9a48e;
+  --brand-light: #dbbfa9;
+  --brand-dark: #b08870;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply font-sans text-stone-800 bg-white;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-brand {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-brand text-white font-sans text-sm tracking-widest uppercase rounded-none transition-colors hover:bg-brand-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 border border-brand text-brand font-sans text-sm tracking-widest uppercase rounded-none transition-colors hover:bg-brand hover:text-white;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl text-stone-700 text-center;
+  }
+
+  .section-divider {
+    @apply flex items-center justify-center gap-4 my-4;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-brand-light max-w-24;
+  }
 }

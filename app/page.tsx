@@ -1,65 +1,57 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+      <main>
+        <HeroSection />
+
+        {/* Informações do evento */}
+        <section className="py-20 px-6 bg-white">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="font-sans text-xs tracking-[0.3em] uppercase text-brand mb-4">O Grande Dia</p>
+            <h2 className="section-title mb-4">Detalhes do Casamento</h2>
+            <div className="section-divider" />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+              <div>
+                <p className="font-serif text-2xl text-stone-600 mb-1">02.10.2027</p>
+                <p className="font-sans text-xs tracking-widest uppercase text-stone-400">Data</p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl text-stone-600 mb-1">17h00</p>
+                <p className="font-sans text-xs tracking-widest uppercase text-stone-400">Horário</p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl text-stone-600 mb-1">Fazenda Pitangueiras</p>
+                <p className="font-sans text-xs tracking-widest uppercase text-stone-400">Local</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Lista de Presentes */}
+        <section className="py-20 px-6 bg-stone-50">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="font-sans text-xs tracking-[0.3em] uppercase text-brand mb-4">Presentear</p>
+            <h2 className="section-title mb-4">Lista de Presentes</h2>
+            <div className="section-divider" />
+            <p className="font-sans text-stone-500 text-sm leading-relaxed mt-6 mb-8 max-w-md mx-auto">
+              Sua presença já é o maior presente. Mas se quiser nos mimar, preparamos uma lista especial de coisas que vão tornar nossa nova vida juntos ainda mais bonita.
+            </p>
+            <Link href="/lista" className="btn-brand">
+              Ver Lista de Presentes
+            </Link>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="py-10 text-center font-sans text-xs tracking-widest uppercase text-stone-300 border-t border-stone-100">
+        Jessica & Guilherme · 02.10.2027
+      </footer>
+    </>
   );
 }
