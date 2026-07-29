@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     const paymentIntent = await stripe.paymentIntents.create({
       amount: amountCents,
       currency: "brl",
-      payment_method_types: ["card", "pix"],
+      automatic_payment_methods: { enabled: true },
       metadata: {
         giftId,
         giftName: gift.name,
