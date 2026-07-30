@@ -1,16 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { formatCurrency } from "@/lib/utils";
 import type { GiftWithProgress } from "@/lib/types";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Props {
   gift: GiftWithProgress;
 }
 
 export default function GiftCard({ gift }: Props) {
+  const { t } = useLanguage();
+
   return (
     <div className="border border-stone-100 bg-white flex flex-col group">
-      {/* Image */}
       <div className="relative aspect-square overflow-hidden bg-stone-50">
         {gift.image_url ? (
           <Image
@@ -27,13 +31,12 @@ export default function GiftCard({ gift }: Props) {
         {gift.is_complete && (
           <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
             <span className="font-sans text-xs tracking-widest uppercase text-brand font-semibold">
-              Meta atingida ✓
+              {t("gifts.goalReached")}
             </span>
           </div>
         )}
       </div>
 
-      {/* Info */}
       <div className="p-4 flex flex-col flex-1">
         {gift.category && (
           <p className="font-sans text-[10px] tracking-widest uppercase text-brand mb-1">
@@ -47,10 +50,9 @@ export default function GiftCard({ gift }: Props) {
           </p>
         )}
 
-        {/* Progress */}
         <div className="mt-auto">
           <div className="flex justify-between font-sans text-xs text-stone-400 mb-1">
-            <span>{formatCurrency(gift.contributed_amount)} arrecadados</span>
+            <span>{formatCurrency(gift.contributed_amount)} {t("gifts.contributed")}</span>
             <span>{formatCurrency(gift.target_amount)}</span>
           </div>
           <div className="w-full h-1 bg-stone-100 rounded-full overflow-hidden">
@@ -64,7 +66,7 @@ export default function GiftCard({ gift }: Props) {
             href={`/lista/${gift.id}`}
             className="btn-outline w-full text-center mt-4 block text-xs"
           >
-            Contribuir
+            {t("gifts.contribute")}
           </Link>
         </div>
       </div>
