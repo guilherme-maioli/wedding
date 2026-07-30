@@ -10,6 +10,8 @@ import {
 } from "@stripe/react-stripe-js";
 import { formatCurrency } from "@/lib/utils";
 import type { GiftWithProgress } from "@/lib/types";
+import { useLanguage } from "@/context/LanguageContext";
+import { localizedGift } from "@/lib/i18n";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -17,7 +19,7 @@ interface Props {
   gift: GiftWithProgress;
 }
 
-function PaymentForm({ amount, giftName }: { amount: number; giftName: string }) {
+function PaymentForm({ amount, t }: { amount: number; t: (k: string) => string }) {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -26,45 +28,39 @@ function PaymentForm({ amount, giftName }: { amount: number; giftName: string })
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!stripe || !elements) return;
-
     setLoading(true);
     setError(null);
 
     const { error: submitError } = await stripe.confirmPayment({
       elements,
-      confirmParams: {
-        return_url: `${window.location.origin}/obrigado`,
-      },
+      confirmParams: { return_url: `${window.location.origin}/obrigado` },
     });
 
     if (submitError) {
-      setError(submitError.message ?? "Erro ao processar pagamento.");
+      setError(submitError.message ?? t("giftDetail.form.errorProcessing"));
       setLoading(false);
     }
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <PaymentElement
-        options={{
-          layout: "tabs",
-        }}
-      />
-      {error && (
-        <p className="text-red-500 font-sans text-xs mt-3">{error}</p>
-      )}
+      <PaymentElement options={{ layout: "tabs" }} />
+      {error && <p className="text-red-500 font-sans text-xs mt-3">{error}</p>}
       <button
         type="submit"
         disabled={!stripe || loading}
         className="btn-brand w-full mt-6"
       >
-        {loading ? "Processando..." : `Contribuir ${formatCurrency(amount)}`}
+        {loading ? t("payment.processing") : `${t("gifts.contribute")} ${formatCurrency(amount)}`}
       </button>
     </form>
   );
 }
 
 export default function ContributionForm({ gift }: Props) {
+  const { t, locale } = useLanguage();
+  const localGift = localizedGift(gift, locale);
+
   const [step, setStep] = useState<"form" | "payment">("form");
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -98,7 +94,7 @@ export default function ContributionForm({ gift }: Props) {
     const data = await res.json();
 
     if (!res.ok) {
-      setError(data.error ?? "Erro inesperado.");
+      setError(data.error ?? t("giftDetail.form.errorUnexpected"));
       setLoading(false);
       return;
     }
@@ -126,17 +122,18 @@ export default function ContributionForm({ gift }: Props) {
       >
         <div className="mb-4">
           <p className="font-sans text-xs text-stone-400">
-            Contribuindo {formatCurrency(formData.amount)} para{" "}
-            <strong className="text-stone-600">{gift.name}</strong>
+            {t("giftDetail.form.contributing")} {formatCurrency(formData.amount)}{" "}
+            {t("giftDetail.form.for")}{" "}
+            <strong className="text-stone-600">{localGift.name}</strong>
           </p>
           <button
             onClick={() => setStep("form")}
             className="font-sans text-xs text-brand hover:underline mt-1"
           >
-            ← Alterar valor
+            {t("giftDetail.form.changeAmount")}
           </button>
         </div>
-        <PaymentForm amount={formData.amount} giftName={gift.name} />
+        <PaymentForm amount={formData.amount} t={t} />
       </Elements>
     );
   }
@@ -145,7 +142,7 @@ export default function ContributionForm({ gift }: Props) {
     <form onSubmit={handleFormSubmit} className="space-y-4">
       <div>
         <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
-          Seu nome *
+          {t("giftDetail.form.name")}
         </label>
         <input
           type="text"
@@ -153,13 +150,13 @@ export default function ContributionForm({ gift }: Props) {
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand"
-          placeholder="Nome completo"
+          placeholder={t("giftDetail.form.name").replace(" *", "")}
         />
       </div>
 
       <div>
         <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
-          Email *
+          {t("giftDetail.form.email")}
         </label>
         <input
           type="email"
@@ -173,7 +170,7 @@ export default function ContributionForm({ gift }: Props) {
 
       <div>
         <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
-          Valor da contribuição (R$) *
+          {t("giftDetail.form.amount")}
         </label>
         <input
           type="number"
@@ -182,33 +179,31 @@ export default function ContributionForm({ gift }: Props) {
           max={maxAmount}
           step={1}
           value={formData.amount}
-          onChange={(e) =>
-            setFormData({ ...formData, amount: Number(e.target.value) })
-          }
+          onChange={(e) => setFormData({ ...formData, amount: Number(e.target.value) })}
           className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand"
         />
         <p className="font-sans text-[10px] text-stone-400 mt-1">
-          Mínimo R$1 · Máximo {formatCurrency(maxAmount)}
+          {t("giftDetail.form.amountHint")} {formatCurrency(maxAmount)}
         </p>
       </div>
 
       <div>
         <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
-          Mensagem (opcional)
+          {t("giftDetail.form.message")}
         </label>
         <textarea
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand resize-none"
           rows={3}
-          placeholder="Deixe uma mensagem para o casal..."
+          placeholder={t("giftDetail.form.messagePlaceholder")}
         />
       </div>
 
       {error && <p className="text-red-500 font-sans text-xs">{error}</p>}
 
       <button type="submit" disabled={loading} className="btn-brand w-full">
-        {loading ? "Aguarde..." : "Continuar para Pagamento"}
+        {loading ? t("giftDetail.form.submitting") : t("giftDetail.form.submit")}
       </button>
     </form>
   );
