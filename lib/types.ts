@@ -30,3 +30,23 @@ export interface GiftWithProgress extends Gift {
   remaining: number;
   is_complete: boolean;
 }
+
+export interface Guest {
+  id: string;
+  name: string;
+  companions_count: number;
+  created_at: string;
+}
+
+export interface RsvpConfirmation {
+  id: string;
+  guest_id: string;
+  confirmed_names: string[];
+  phone: string;
+  confirmed_count: number;
+  created_at: string;
+}
+
+export interface GuestWithConfirmation extends Guest {
+  confirmation: RsvpConfirmation | null;
+}
