@@ -36,6 +36,9 @@ export default async function AdminLayout({
             <Link href="/admin/contribuicoes" className="text-xs tracking-widest uppercase text-stone-400 hover:text-brand">
               Contribuições
             </Link>
+            <Link href="/admin/convidados" className="text-xs tracking-widest uppercase text-stone-400 hover:text-brand">
+              Convidados
+            </Link>
           </nav>
         </div>
         <form action="/api/auth/signout" method="POST">
