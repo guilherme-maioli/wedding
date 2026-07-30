@@ -17,6 +17,7 @@ export default function Navbar() {
     { href: "/", label: t("nav.home") },
     { href: "/fotos", label: t("nav.photos") },
     { href: "/lista", label: t("nav.gifts") },
+    { href: "/confirmacao", label: t("nav.rsvp") },
   ];
 
   return (
