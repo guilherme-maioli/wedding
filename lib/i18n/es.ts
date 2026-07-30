@@ -9,7 +9,7 @@ export const es: Translations = {
   hero: {
     tagline: "Boda",
     date: "02 de octubre de 2027 · 17h00",
-    venue: "Fazenda Pitangueiras",
+    venue: "Fazenda Seringueira",
     countdown: { days: "Días", hours: "Horas", min: "Min", sec: "Seg" },
     ctaGifts: "Lista de Regalos",
     ctaPhotos: "Nuestras Fotos",
@@ -21,6 +21,7 @@ export const es: Translations = {
       dateLabel: "Fecha",
       timeLabel: "Hora",
       venueLabel: "Lugar",
+      viewMap: "Ver en el mapa",
     },
     gifts: {
       label: "Regalos",

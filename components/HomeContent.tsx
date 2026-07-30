@@ -30,10 +30,18 @@ export default function HomeContent() {
               </p>
             </div>
             <div>
-              <p className="font-serif text-2xl text-stone-600 mb-1">Fazenda Pitangueiras</p>
+              <p className="font-serif text-2xl text-stone-600 mb-1">Fazenda Seringueira</p>
               <p className="font-sans text-xs tracking-widest uppercase text-stone-400">
                 {t("home.event.venueLabel")}
               </p>
+              <a
+                href="https://share.google/1gm39QeOTXzg8XXyO"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-sans text-xs text-brand hover:underline mt-1 inline-block"
+              >
+                {t("home.event.viewMap")} →
+              </a>
             </div>
           </div>
         </div>

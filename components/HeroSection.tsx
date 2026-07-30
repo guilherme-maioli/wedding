@@ -27,7 +27,14 @@ export default function HeroSection() {
 
       <div className="font-sans text-sm tracking-widest uppercase text-stone-500 space-y-1 mb-10">
         <p>{t("hero.date")}</p>
-        <p>{t("hero.venue")}</p>
+        <a
+          href="https://share.google/1gm39QeOTXzg8XXyO"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-brand transition-colors block"
+        >
+          {t("hero.venue")}
+        </a>
       </div>
 
       <Countdown

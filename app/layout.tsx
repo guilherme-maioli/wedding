@@ -18,7 +18,7 @@ const lato = Lato({
 
 export const metadata: Metadata = {
   title: "Jessica & Guilherme — 02.10.2027",
-  description: "Celebre conosco o nosso casamento em 02 de outubro de 2027 na Fazenda Pitangueiras.",
+  description: "Celebre conosco o nosso casamento em 02 de outubro de 2027 na Fazenda Seringueira.",
   openGraph: {
     title: "Jessica & Guilherme — 02.10.2027",
     description: "Celebre conosco o nosso casamento em 02 de outubro de 2027.",

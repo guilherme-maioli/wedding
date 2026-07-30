@@ -7,7 +7,7 @@ export const ptBR = {
   hero: {
     tagline: "Casamento",
     date: "02 de outubro de 2027 · 17h00",
-    venue: "Fazenda Pitangueiras",
+    venue: "Fazenda Seringueira",
     countdown: { days: "Dias", hours: "Horas", min: "Min", sec: "Seg" },
     ctaGifts: "Lista de Presentes",
     ctaPhotos: "Nossas Fotos",
@@ -19,6 +19,7 @@ export const ptBR = {
       dateLabel: "Data",
       timeLabel: "Horário",
       venueLabel: "Local",
+      viewMap: "Ver no mapa",
     },
     gifts: {
       label: "Presentear",
