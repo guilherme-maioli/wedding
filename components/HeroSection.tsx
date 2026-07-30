@@ -28,7 +28,7 @@ export default function HeroSection() {
       <div className="font-sans text-sm tracking-widest uppercase text-stone-500 space-y-1 mb-10">
         <p>{t("hero.date")}</p>
         <a
-          href="https://share.google/1gm39QeOTXzg8XXyO"
+          href="https://www.google.com/maps/place/Espa%C3%A7o+Seringueira/@-22.7939981,-47.6470158,17z/data=!3m1!4b1!4m6!3m5!1s0x94c63a619a9c3ae9:0x5fdf76798d7e7be8!8m2!3d-22.7939981!4d-47.6470158!16s%2Fg%2F11btwvs_v0"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-brand transition-colors block"
