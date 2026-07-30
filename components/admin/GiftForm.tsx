@@ -16,6 +16,9 @@ const emptyForm = {
   target_amount: "",
   category: "",
   image_url: "",
+  name_es: "",
+  description_es: "",
+  category_es: "",
 };
 
 export default function GiftForm({ mode, gift }: Props) {
@@ -28,6 +31,9 @@ export default function GiftForm({ mode, gift }: Props) {
           target_amount: String(gift.target_amount),
           category: gift.category ?? "",
           image_url: gift.image_url ?? "",
+          name_es: gift.name_es ?? "",
+          description_es: gift.description_es ?? "",
+          category_es: gift.category_es ?? "",
         }
       : emptyForm
   );
@@ -47,16 +53,19 @@ export default function GiftForm({ mode, gift }: Props) {
       target_amount: parseFloat(form.target_amount),
       category: form.category || null,
       image_url: form.image_url || null,
+      name_es: form.name_es || null,
+      description_es: form.description_es || null,
+      category_es: form.category_es || null,
     };
 
-    let error;
+    let dbError;
     if (mode === "create") {
-      ({ error } = await supabase.from("gifts").insert(payload));
+      ({ error: dbError } = await supabase.from("gifts").insert(payload));
     } else {
-      ({ error } = await supabase.from("gifts").update(payload).eq("id", gift!.id));
+      ({ error: dbError } = await supabase.from("gifts").update(payload).eq("id", gift!.id));
     }
 
-    if (error) {
+    if (dbError) {
       setError("Erro ao salvar presente.");
       setLoading(false);
       return;
@@ -77,8 +86,8 @@ export default function GiftForm({ mode, gift }: Props) {
       </button>
 
       {open && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-          <div className="bg-white w-full max-w-md p-6 space-y-4">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 overflow-y-auto">
+          <div className="bg-white w-full max-w-md p-6 space-y-4 my-8">
             <div className="flex justify-between items-center">
               <h2 className="font-serif text-xl text-stone-700">
                 {mode === "create" ? "Novo Presente" : "Editar Presente"}
@@ -87,6 +96,10 @@ export default function GiftForm({ mode, gift }: Props) {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3">
+              {/* Portuguese fields */}
+              <p className="font-sans text-[10px] tracking-widest uppercase text-stone-400 pt-1">
+                Português
+              </p>
               {[
                 { key: "name", label: "Nome *", type: "text", required: true },
                 { key: "target_amount", label: "Valor (R$) *", type: "number", required: true },
@@ -108,7 +121,6 @@ export default function GiftForm({ mode, gift }: Props) {
                   />
                 </div>
               ))}
-
               <div>
                 <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
                   Descrição
@@ -117,7 +129,39 @@ export default function GiftForm({ mode, gift }: Props) {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   className="w-full border border-stone-200 px-3 py-2 font-sans text-sm focus:outline-none focus:border-brand resize-none"
-                  rows={3}
+                  rows={2}
+                />
+              </div>
+
+              {/* Spanish fields */}
+              <p className="font-sans text-[10px] tracking-widest uppercase text-stone-400 border-t border-stone-100 pt-3 mt-3">
+                Español (opcional)
+              </p>
+              {[
+                { key: "name_es", label: "Nombre", type: "text" },
+                { key: "category_es", label: "Categoría", type: "text" },
+              ].map(({ key, label, type }) => (
+                <div key={key}>
+                  <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
+                    {label}
+                  </label>
+                  <input
+                    type={type}
+                    value={(form as any)[key]}
+                    onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                    className="w-full border border-stone-200 px-3 py-2 font-sans text-sm focus:outline-none focus:border-brand"
+                  />
+                </div>
+              ))}
+              <div>
+                <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
+                  Descripción
+                </label>
+                <textarea
+                  value={form.description_es}
+                  onChange={(e) => setForm({ ...form, description_es: e.target.value })}
+                  className="w-full border border-stone-200 px-3 py-2 font-sans text-sm focus:outline-none focus:border-brand resize-none"
+                  rows={2}
                 />
               </div>
 
