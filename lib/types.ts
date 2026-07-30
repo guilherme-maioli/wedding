@@ -6,7 +6,9 @@ export interface Gift {
   target_amount: number;
   category: string | null;
   created_at: string;
-  contributed_amount?: number;
+  name_es: string | null;
+  description_es: string | null;
+  category_es: string | null;
 }
 
 export interface Contribution {
