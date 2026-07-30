@@ -2,29 +2,37 @@
 
 import { useEffect, useState } from "react";
 
+interface CountdownLabels {
+  days: string;
+  hours: string;
+  min: string;
+  sec: string;
+}
+
 interface Props {
   targetDate: Date;
+  labels: CountdownLabels;
 }
 
 interface TimeLeft {
-  dias: number;
-  horas: number;
-  minutos: number;
-  segundos: number;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
 }
 
 function calcTimeLeft(target: Date): TimeLeft {
   const diff = target.getTime() - Date.now();
-  if (diff <= 0) return { dias: 0, horas: 0, minutos: 0, segundos: 0 };
+  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
   return {
-    dias: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    horas: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutos: Math.floor((diff / (1000 * 60)) % 60),
-    segundos: Math.floor((diff / 1000) % 60),
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
   };
 }
 
-export default function Countdown({ targetDate }: Props) {
+export default function Countdown({ targetDate, labels }: Props) {
   const [time, setTime] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
@@ -36,10 +44,10 @@ export default function Countdown({ targetDate }: Props) {
   if (!time) return null;
 
   const units = [
-    { label: "Dias", value: time.dias },
-    { label: "Horas", value: time.horas },
-    { label: "Min", value: time.minutos },
-    { label: "Seg", value: time.segundos },
+    { label: labels.days, value: time.days },
+    { label: labels.hours, value: time.hours },
+    { label: labels.min, value: time.minutes },
+    { label: labels.sec, value: time.seconds },
   ];
 
   return (

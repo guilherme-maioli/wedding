@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import Countdown from "./Countdown";
+import { useLanguage } from "@/context/LanguageContext";
 
 const WEDDING_DATE = new Date("2027-10-02T17:00:00-03:00");
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 bg-stone-50">
-      {/* Decorative line */}
       <div className="w-px h-16 bg-brand-light mb-8" />
 
       <p className="font-sans text-xs tracking-[0.3em] uppercase text-brand mb-6">
-        Casamento
+        {t("hero.tagline")}
       </p>
 
       <h1 className="font-serif font-light text-5xl md:text-7xl text-stone-700 leading-tight mb-4">
@@ -24,18 +26,26 @@ export default function HeroSection() {
       <div className="section-divider w-32 my-6" />
 
       <div className="font-sans text-sm tracking-widest uppercase text-stone-500 space-y-1 mb-10">
-        <p>02 de outubro de 2027 · 17h00</p>
-        <p>Fazenda Pitangueiras</p>
+        <p>{t("hero.date")}</p>
+        <p>{t("hero.venue")}</p>
       </div>
 
-      <Countdown targetDate={WEDDING_DATE} />
+      <Countdown
+        targetDate={WEDDING_DATE}
+        labels={{
+          days: t("hero.countdown.days"),
+          hours: t("hero.countdown.hours"),
+          min: t("hero.countdown.min"),
+          sec: t("hero.countdown.sec"),
+        }}
+      />
 
       <div className="flex flex-col sm:flex-row gap-4 mt-10">
         <Link href="/lista" className="btn-brand">
-          Lista de Presentes
+          {t("hero.ctaGifts")}
         </Link>
         <Link href="/fotos" className="btn-outline">
-          Nossas Fotos
+          {t("hero.ctaPhotos")}
         </Link>
       </div>
 
