@@ -135,10 +135,48 @@ O Server Component continua responsável por buscar dados do Supabase e passá-l
 
 ---
 
+## Lista de presentes bilíngue (banco de dados)
+
+A tabela `gifts` recebeu três novas colunas opcionais:
+
+```sql
+ALTER TABLE gifts
+  ADD COLUMN name_es        text,
+  ADD COLUMN description_es text,
+  ADD COLUMN category_es    text;
+```
+
+### Regra de exibição (fallback)
+
+Quando `locale === "es"`, o site exibe `name_es`, `description_es`, `category_es`.
+Se o campo espanhol estiver vazio (`null`), cai de volta para o campo português (`name`, `description`, `category`).
+
+```ts
+function localizedGift(gift: Gift, locale: Locale) {
+  if (locale === "es") {
+    return {
+      ...gift,
+      name: gift.name_es ?? gift.name,
+      description: gift.description_es ?? gift.description,
+      category: gift.category_es ?? gift.category,
+    };
+  }
+  return gift;
+}
+```
+
+Esse helper fica em `lib/i18n/index.ts` e é chamado no Client Component que renderiza os cards/detalhes do presente.
+
+### Painel admin
+
+O formulário de criar/editar presente (`components/admin/GiftForm.tsx`) ganha uma seção "Español (opcional)" com os três campos extras. Os campos não são obrigatórios — o admin pode preencher depois.
+
+---
+
 ## O que NÃO muda
 
 - URLs (sem `/pt-BR/` ou `/es/`).
 - Rotas e estrutura de arquivos de páginas.
 - Lógica de pagamento, Supabase, Stripe.
-- Painel admin.
-- Dados dinâmicos vindos do banco (nomes dos presentes, descrições) — permanecem como cadastrados.
+- Painel admin (exceto GiftForm que ganha campos opcionais em espanhol).
+- Tipos de dados no banco além das três novas colunas já aplicadas.
