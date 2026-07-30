@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Lato } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/context/LanguageContext";
+import LanguageModal from "@/components/LanguageModal";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -24,14 +26,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${lato.variable}`}>
-      <body>{children}</body>
+      <body>
+        <LanguageProvider>
+          <LanguageModal />
+          {children}
+        </LanguageProvider>
+      </body>
     </html>
   );
 }
