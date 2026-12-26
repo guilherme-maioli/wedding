@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import ObrigadoContent from "@/components/ObrigadoContent";
 import { getSupabase } from "@/lib/supabase";
 
@@ -29,9 +30,10 @@ export default async function ObrigadoPage({
   return (
     <>
       <Navbar />
-      <main className="min-h-screen flex items-center justify-center px-6 bg-stone-50">
+      <main className="px-6 pb-24 pt-32">
         <ObrigadoContent contribution={contribution} />
       </main>
+      <Footer />
     </>
   );
 }

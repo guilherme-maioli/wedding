@@ -41,23 +41,21 @@ export default function Countdown({ targetDate, labels }: Props) {
     return () => clearInterval(id);
   }, [targetDate]);
 
-  if (!time) return null;
-
   const units = [
-    { label: labels.days, value: time.days },
-    { label: labels.hours, value: time.hours },
-    { label: labels.min, value: time.minutes },
-    { label: labels.sec, value: time.seconds },
+    { label: labels.days, value: time?.days },
+    { label: labels.hours, value: time?.hours },
+    { label: labels.min, value: time?.minutes },
+    { label: labels.sec, value: time?.seconds },
   ];
 
   return (
     <div className="flex gap-6 md:gap-8">
       {units.map(({ label, value }) => (
         <div key={label} className="flex flex-col items-center">
-          <span className="font-serif text-3xl md:text-4xl text-stone-700 tabular-nums w-14 text-center">
-            {String(value).padStart(2, "0")}
+          <span className="font-serif text-3xl lining-nums tabular-nums text-ink w-14 text-center">
+            {value === undefined ? "–" : String(value).padStart(2, "0")}
           </span>
-          <span className="font-sans text-[10px] tracking-widest uppercase text-stone-400 mt-1">
+          <span className="font-sans text-sm text-ink-soft mt-1">
             {label}
           </span>
         </div>

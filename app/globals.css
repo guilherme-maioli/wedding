@@ -3,10 +3,13 @@
 @tailwind utilities;
 
 :root {
-  /* Cor principal do casamento — altere aqui para mudar em todo o site */
+  /* Cor principal do casamento (envelope e fundos) */
   --brand: #c9a48e;
   --brand-light: #dbbfa9;
   --brand-dark: #b08870;
+  /* Textos e botões */
+  --ink: #4a3228;
+  --brick: #96523c;
 }
 
 @layer base {
@@ -15,34 +18,59 @@
   }
 
   body {
-    @apply font-sans text-stone-800 bg-white;
+    @apply font-sans text-ink bg-ivory;
   }
 
   h1, h2, h3, h4 {
     @apply font-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brick);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
   .btn-brand {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-brand text-white font-sans text-sm tracking-widest uppercase rounded-none transition-colors hover:bg-brand-dark disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center px-6 py-3 bg-brick text-ivory font-sans text-base transition-colors hover:bg-brick-dark disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3 border border-brand text-brand font-sans text-sm tracking-widest uppercase rounded-none transition-colors hover:bg-brand hover:text-white;
+    @apply inline-flex items-center justify-center px-6 py-3 border border-brick text-brick font-sans text-base transition-colors hover:bg-brick hover:text-ivory;
+  }
+
+  .link {
+    @apply font-sans text-brick underline decoration-brand underline-offset-4 transition-colors hover:decoration-brick;
   }
 
   .section-title {
-    @apply font-serif text-3xl md:text-4xl text-stone-700 text-center;
+    @apply font-serif text-4xl md:text-5xl text-ink leading-tight;
   }
 
-  .section-divider {
-    @apply flex items-center justify-center gap-4 my-4;
+  .label {
+    @apply block mb-2 font-sans text-sm text-ink-soft;
   }
 
-  .section-divider::before,
-  .section-divider::after {
-    content: '';
-    @apply flex-1 h-px bg-brand-light max-w-24;
+  .field {
+    @apply w-full border border-line bg-white px-4 py-3 font-sans text-base text-ink placeholder:text-ink-soft/70 focus:outline-none focus:border-brick focus:ring-1 focus:ring-brick;
+  }
+
+  /* Scalloped paper edge, from the lace hem in the photos. Takes the text colour. */
+  .scallop {
+    height: 12px;
+    background: radial-gradient(circle at 50% 0, currentColor 11.5px, transparent 12px) 50% 0 / 24px 12px repeat-x;
+  }
+
+  .scallop-y {
+    width: 12px;
+    background: radial-gradient(circle at 0 50%, currentColor 11.5px, transparent 12px) 0 0 / 12px 24px repeat-y;
   }
 }

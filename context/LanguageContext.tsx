@@ -8,6 +8,8 @@ interface LanguageContextValue {
   setLocale: (l: Locale) => void;
   t: (key: string) => string;
   showModal: boolean;
+  /** False until the saved language has been read from the browser. */
+  ready: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -15,6 +17,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("pt-BR");
   const [showModal, setShowModal] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("locale") as Locale | null;
@@ -23,7 +26,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } else {
       setShowModal(true);
     }
+    setReady(true);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   function setLocale(l: Locale) {
     localStorage.setItem("locale", l);
@@ -32,7 +40,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t: getT(locale), showModal }}>
+    <LanguageContext.Provider value={{ locale, setLocale, t: getT(locale), showModal, ready }}>
       {children}
     </LanguageContext.Provider>
   );

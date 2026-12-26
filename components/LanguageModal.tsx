@@ -1,32 +1,34 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import Monogram from "./Monogram";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function LanguageModal() {
   const { showModal, setLocale, t } = useLanguage();
-  if (!showModal) return null;
+  const pathname = usePathname();
+
+  // On the home page the envelope asks for the language.
+  if (!showModal || pathname === "/") return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center px-6">
-      <div className="bg-white p-10 max-w-sm w-full text-center">
-        <p className="font-sans text-xs tracking-[0.3em] uppercase text-brand mb-2">
-          Idioma / Language
-        </p>
-        <h2 className="font-serif text-3xl text-stone-700 mb-1">{t("modal.title")}</h2>
-        <p className="font-serif text-xl text-stone-400 mb-8">{t("modal.subtitle")}</p>
-        <div className="flex flex-col gap-4">
-          <button
-            onClick={() => setLocale("pt-BR")}
-            className="btn-brand flex items-center justify-center gap-3 py-3"
-          >
-            <span className="text-2xl" aria-hidden="true">🇧🇷</span>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/60 px-6">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="language-title"
+        className="w-full max-w-sm bg-ivory p-10 text-center"
+      >
+        <Monogram className="text-4xl text-brick" />
+        <h2 id="language-title" className="mt-6 text-3xl text-ink">
+          {t("modal.title")}
+        </h2>
+        <p className="mb-8 mt-1 font-serif text-xl italic text-ink-soft">{t("modal.subtitle")}</p>
+        <div className="flex flex-col gap-3">
+          <button onClick={() => setLocale("pt-BR")} className="btn-brand">
             {t("modal.ptLabel")}
           </button>
-          <button
-            onClick={() => setLocale("es")}
-            className="btn-outline flex items-center justify-center gap-3 py-3"
-          >
-            <span className="text-2xl" aria-hidden="true">🇪🇸</span>
+          <button onClick={() => setLocale("es")} className="btn-brand">
             {t("modal.esLabel")}
           </button>
         </div>

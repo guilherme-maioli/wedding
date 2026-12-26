@@ -6,14 +6,15 @@ import LanguageModal from "@/components/LanguageModal";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
-  variable: "--font-cormorant",
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
 });
 
 const lato = Lato({
   subsets: ["latin"],
   weight: ["300", "400", "700"],
-  variable: "--font-lato",
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
@@ -26,9 +27,23 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before first paint so returning guests never see the envelope flash by.
+const markReturning =
+  'try{if(localStorage.getItem("locale"))document.documentElement.dataset.returning=""}catch(e){}';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${lato.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${cormorant.variable} ${lato.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: markReturning }} />
+        <noscript>
+          <style>{".invite{display:none}"}</style>
+        </noscript>
+      </head>
       <body>
         <LanguageProvider>
           <LanguageModal />
