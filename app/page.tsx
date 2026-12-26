@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
+import CoverSection from "@/components/CoverSection";
 import InviteOpening from "@/components/invite/InviteOpening";
 import Footer from "@/components/Footer";
 import HomeContent from "@/components/HomeContent";
@@ -10,7 +10,7 @@ export default function Home() {
       <InviteOpening />
       <Navbar />
       <main>
-        <HeroSection />
+        <CoverSection />
         <HomeContent />
       </main>
       <Footer />

@@ -25,7 +25,7 @@ export default function ListaContent({ gifts }: Props) {
       <PageHeader title={t("gifts.title")}>{t("gifts.description")}</PageHeader>
 
       {localized.length === 0 ? (
-        <p className="py-16 text-center font-serif text-2xl text-ink-soft">{t("gifts.empty")}</p>
+        <p className="py-16 text-center font-sans text-xl font-light text-ink-soft">{t("gifts.empty")}</p>
       ) : (
         <>
           {categories.length > 1 && (

@@ -7,16 +7,41 @@ export const ptBR = {
   },
   invite: {
     headline: "Vamos nos casar",
-    date: "2 de outubro de 2027, às 17h",
+    date: "2 de outubro de 2027, às 16h",
     replay: "Abrir o convite de novo",
+    details: "Ver mais detalhes",
+    card: {
+      date: "2 · outubro · 2027",
+      time: "16:00h",
+      venue: "Espaço Seringueira",
+      place: "Piracicaba - SP - Brasil",
+    },
   },
   hero: {
     tagline: "Casamento",
-    date: "02 de outubro de 2027 · 17h00",
-    venue: "Fazenda Seringueira",
+    scroll: "Descer para o convite",
+    date: "02 de outubro de 2027 · 16h00",
+    venue: "Espaço Seringueira",
     countdown: { days: "Dias", hours: "Horas", min: "Min", sec: "Seg" },
     ctaGifts: "Lista de Presentes",
     ctaPhotos: "Nossas Fotos",
+  },
+  calendar: {
+    add: "Adicionar à agenda",
+    apple: "Apple Calendar · Outlook",
+    title: "Casamento de Jessica & Guilherme",
+    details: "Nos vemos no Espaço Seringueira! Todas as informações em",
+  },
+  journey: {
+    eyebrow: "De Madri a Piracicaba",
+    title: "Rumo ao Brasil",
+    intro: "Atravessamos o Atlântico, mais de 8.300 km, para celebrarmos todos juntos.",
+    mapLabel: "Mapa da viagem de Madri, na Espanha, a Piracicaba, no Brasil, sobre o oceano Atlântico.",
+    labels: { atlantic: "Oceano Atlântico", africa: "África", spain: "Espanha", brazil: "Brasil" },
+    stages: [
+      { title: "Madri · Espanha", text: "Nossa casa, onde começa a viagem." },
+      { title: "Sobre o Atlântico", text: "8.364 km de oceano até o Brasil." },
+    ],
   },
   home: {
     rsvp: { title: "Você vem?" },
@@ -27,6 +52,26 @@ export const ptBR = {
       timeLabel: "Horário",
       venueLabel: "Local",
       viewMap: "Ver no mapa",
+    },
+    timeline: {
+      eyebrow: "Cronograma",
+      title: "Como vai ser o dia",
+      note: "Horários aproximados: avisaremos se algo mudar.",
+      items: [
+        { time: "16:00", title: "Chegada", text: "Recepção dos convidados." },
+        { time: "16:30", title: "Cerimônia", text: "O momento do sim." },
+        { time: "17:30", title: "Coquetel", text: "Brinde, petiscos e fotos." },
+        { time: "19:00", title: "Jantar e festa", text: "Tudo junto, do jeito brasileiro: o jantar é servido com a festa já rolando, até altas horas." },
+      ],
+    },
+    dress: {
+      eyebrow: "Dress code",
+      title: "O que vestir",
+      items: [
+        { label: "Estilo", value: "Social", text: "Pedimos que venham bem arrumados: terno, vestido longo ou de festa." },
+        { label: "Clima", value: "16° – 30°", text: "No início de outubro é primavera em Piracicaba: a tarde costuma ser quente e a noite, mais fresca. Tragam algo leve para se agasalhar." },
+        { label: "Cor", value: "Sem branco", text: "Por favor, evitem o branco e tons muito claros, como off-white, creme ou bege claro. Nesse dia, eles ficam para a noiva." },
+      ],
     },
     gifts: {
       label: "Presentear",

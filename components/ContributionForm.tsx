@@ -113,7 +113,7 @@ export default function ContributionForm({ gift }: Props) {
           appearance: {
             theme: "stripe",
             variables: {
-              colorPrimary: "#96523c",
+              colorPrimary: "#5f6450",
               fontFamily: "Lato, system-ui, sans-serif",
               borderRadius: "0px",
             },

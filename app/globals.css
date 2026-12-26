@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  /* Cor principal do casamento (envelope e fundos) */
-  --brand: #c9a48e;
-  --brand-light: #dbbfa9;
-  --brand-dark: #b08870;
+  /* Cor principal do casamento (envelope e fundos): verde sálvia */
+  --brand: #878c77;
+  --brand-light: #bbc2a5;
+  --brand-dark: #6c715d;
   /* Textos e botões */
-  --ink: #4a3228;
-  --brick: #96523c;
+  --ink: #5e5348;
+  --brick: #5f6450;
 }
 
 @layer base {
@@ -22,7 +22,7 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-serif;
+    @apply font-serif font-normal;
     text-wrap: balance;
   }
 
@@ -40,15 +40,15 @@
 
 @layer components {
   .btn-brand {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-brick text-ivory font-sans text-base transition-colors hover:bg-brick-dark disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center rounded-full px-7 py-3 bg-brick text-ivory font-sans text-base transition-colors hover:bg-brick-dark disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3 border border-brick text-brick font-sans text-base transition-colors hover:bg-brick hover:text-ivory;
+    @apply inline-flex items-center justify-center rounded-full px-7 py-3 border border-brick text-brick font-sans text-base transition-colors hover:bg-brick hover:text-ivory;
   }
 
   .link {
-    @apply font-sans text-brick underline decoration-brand underline-offset-4 transition-colors hover:decoration-brick;
+    @apply font-sans text-brick underline decoration-brand-light underline-offset-4 transition-colors hover:decoration-brick;
   }
 
   .section-title {
@@ -60,17 +60,131 @@
   }
 
   .field {
-    @apply w-full border border-line bg-white px-4 py-3 font-sans text-base text-ink placeholder:text-ink-soft/70 focus:outline-none focus:border-brick focus:ring-1 focus:ring-brick;
+    @apply w-full rounded-lg border border-line bg-white px-4 py-3 font-sans text-base text-ink placeholder:text-ink-soft/70 focus:outline-none focus:border-brick focus:ring-1 focus:ring-brick;
   }
 
-  /* Scalloped paper edge, from the lace hem in the photos. Takes the text colour. */
-  .scallop {
-    height: 12px;
-    background: radial-gradient(circle at 50% 0, currentColor 11.5px, transparent 12px) 50% 0 / 24px 12px repeat-x;
+  /* The couple's lettering, after their logo: Jessica set in, a large sage
+     ampersand hung on the right between the lines, Guilherme full width.
+     Size it with font-size on the element. */
+  .couple-names {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display), var(--font-glyphs), serif;
+    font-weight: 400;
+    line-height: 1.32;
+    color: #5e5348;
+    text-align: left;
+  }
+  .couple-names > .cn-line { display: block; white-space: nowrap; }
+  .couple-names > .cn-first { padding-left: 12.5%; }
+  /* Pierson's ampersand overhangs its box, so it is placed from the left. */
+  .couple-names > .cn-amp {
+    position: absolute;
+    left: 78%;
+    top: 0.22em;
+    font-size: 1.3em;
+    line-height: 1;
+    color: #8d9686;
   }
 
+  /* Scalloped paper edge, the same wide, shallow arcs as the invitation card.
+     Each arc is a slice of a circle of radius --sr whose centre sits above the
+     strip, so it dips only --sh. Takes the text colour. */
+  .scallop,
   .scallop-y {
-    width: 12px;
-    background: radial-gradient(circle at 0 50%, currentColor 11.5px, transparent 12px) 0 0 / 12px 24px repeat-y;
+    --sc: 52px; /* arc width */
+    --sh: 8px; /* arc depth */
+    --sr: calc((var(--sc) * var(--sc) / 4 + var(--sh) * var(--sh)) / (2 * var(--sh)));
+  }
+  @media (min-width: 1024px) {
+    .scallop,
+    .scallop-y { --sc: 72px; --sh: 10px; }
+  }
+  .scallop {
+    height: var(--sh);
+    background: radial-gradient(
+        var(--sr) at 50% calc(var(--sh) - var(--sr)),
+        currentColor calc(var(--sr) - 0.5px),
+        transparent var(--sr)
+      )
+      50% 0 / var(--sc) var(--sh) repeat-x;
+  }
+  .scallop-y {
+    width: var(--sh);
+    background: radial-gradient(
+        var(--sr) at calc(var(--sh) - var(--sr)) 50%,
+        currentColor calc(var(--sr) - 0.5px),
+        transparent var(--sr)
+      )
+      0 50% / var(--sh) var(--sc) repeat-y;
   }
 }
+
+/* The cover's "scroll down" button: a slow, small bob. */
+.cover-cue { animation: cover-cue 2.6s ease-in-out 4s infinite; }
+@keyframes cover-cue {
+  0%, 70%, 100% { transform: translate(-50%, 0); }
+  85% { transform: translate(-50%, 5px); }
+}
+@media (prefers-reduced-motion: reduce) { .cover-cue { animation: none; } }
+
+/* The cover's ivory wash: the watercolour dissolves into paper behind the
+   monogram and the text, and stays vivid at the edges. */
+.cover-wash {
+  background: radial-gradient(
+    ellipse min(70rem, 120vw) min(46rem, 92svh) at 50% 54%,
+    rgb(249 240 226 / 0.94) 0%,
+    rgb(248 237 220 / 0.88) 38%,
+    rgb(245 230 210 / 0.5) 62%,
+    rgb(245 230 210 / 0) 80%
+  );
+}
+
+/* "Rumo ao Brasil": the pinned map of the flight (components/journey). */
+.journey-map {
+  position: relative;
+  width: min(86vw, calc((100svh - 4rem) * 0.42), 26rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  /* Cotton paper, softened so the coastlines read first. */
+  background: linear-gradient(rgb(246 239 227 / 0.6), rgb(246 239 227 / 0.6)), url(/brand/algodon.svg) 0 0 / 420px, #f6efe3;
+  box-shadow: 0 1px 2px rgb(75 79 63 / 0.12), 0 14px 32px -12px rgb(75 79 63 / 0.3);
+}
+.journey-land { fill: #e8dcc6; stroke: #c4b69c; stroke-width: 1; stroke-linejoin: round; }
+.journey-home { fill: #dccfb4; stroke: #b3a487; stroke-width: 1.2; stroke-linejoin: round; }
+.journey-country { font-family: var(--font-display), var(--font-glyphs), serif; font-size: 26px; font-style: italic; fill: #8f8672; letter-spacing: 0.04em; }
+.journey-sea { font-family: var(--font-display), var(--font-glyphs), serif; font-size: 24px; font-style: italic; fill: #9aa190; letter-spacing: 0.12em; }
+.journey-route-ahead { fill: none; stroke: #9aa190; stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; }
+.journey-route-done { fill: none; stroke: #5f6450; stroke-width: 2; stroke-linecap: round; }
+.journey-city { fill: #5f6450; stroke: #f6efe3; stroke-width: 2; }
+.journey-city-name { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.18em; fill: #5e5348; }
+.journey-city-date { font-family: var(--font-sans); font-size: 12px; font-weight: 300; letter-spacing: 0.1em; fill: #5e5348; }
+.journey-plane { fill: #4b4f3f; stroke: #f6efe3; stroke-width: 1.2; stroke-linejoin: round; }
+.journey-caption {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s, transform 0.45s;
+}
+.journey-caption[data-on] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .journey-caption { transition: none; } }
+
+/* Dress code insert: cotton paper laid on the sand, a fine double rule inside its edge. */
+.dress-card {
+  position: relative;
+  border-radius: 4px;
+  background: linear-gradient(rgb(253 250 245 / 0.72), rgb(253 250 245 / 0.72)), url(/brand/algodon.svg) 0 0 / 520px, #fcf8f2;
+  box-shadow: 0 1px 2px rgb(75 79 63 / 0.1), 0 18px 40px -18px rgb(75 79 63 / 0.28);
+}
+.dress-card::before,
+.dress-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid #d8dbcd;
+  border-radius: 2px;
+}
+.dress-card::before { inset: 12px; }
+.dress-card::after { inset: 16px; }

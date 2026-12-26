@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Callas from "./Callas";
 import ProgressBar from "./ProgressBar";
 import type { GiftWithProgress } from "@/lib/types";
 import { useLanguage } from "@/context/LanguageContext";
@@ -26,7 +25,7 @@ export default function GiftCard({ gift }: Props) {
             className="object-cover"
           />
         ) : (
-          <Callas paper="#f1e8de" className="absolute inset-0 m-auto w-1/2 text-brand-dark" />
+          <div className="absolute inset-0 bg-[url(/brand/toile.jpg)] bg-[length:420px_auto]" aria-hidden="true" />
         )}
         {gift.is_complete && (
           <span className="absolute inset-x-0 bottom-0 bg-ivory/95 py-2 text-center text-sm text-brick">
