@@ -9,16 +9,41 @@ export const es: Translations = {
   },
   invite: {
     headline: "Nos casamos",
-    date: "2 de octubre de 2027, a las 17h",
+    date: "2 de octubre de 2027, a las 16h",
     replay: "Abrir la invitación otra vez",
+    details: "Ver más detalles",
+    card: {
+      date: "2 · octubre · 2027",
+      time: "16:00h",
+      venue: "Espaço Seringueira",
+      place: "Piracicaba - SP - Brasil",
+    },
   },
   hero: {
     tagline: "Boda",
-    date: "02 de octubre de 2027 · 17h00",
-    venue: "Fazenda Seringueira",
+    scroll: "Bajar a la invitación",
+    date: "02 de octubre de 2027 · 16h00",
+    venue: "Espaço Seringueira",
     countdown: { days: "Días", hours: "Horas", min: "Min", sec: "Seg" },
     ctaGifts: "Lista de Regalos",
     ctaPhotos: "Nuestras Fotos",
+  },
+  calendar: {
+    add: "Añadir al calendario",
+    apple: "Apple Calendar · Outlook",
+    title: "Boda de Jessica & Guilherme",
+    details: "¡Nos vemos en el Espaço Seringueira! Toda la información en",
+  },
+  journey: {
+    eyebrow: "De Madrid a Piracicaba",
+    title: "Rumbo a Brasil",
+    intro: "Cruzamos el Atlántico, más de 8.300 km, para celebrarlo todos juntos.",
+    mapLabel: "Mapa del viaje de Madrid, en España, a Piracicaba, en Brasil, sobre el océano Atlántico.",
+    labels: { atlantic: "Océano Atlántico", africa: "África", spain: "España", brazil: "Brasil" },
+    stages: [
+      { title: "Madrid · España", text: "Nuestra casa, donde empieza el viaje." },
+      { title: "Sobre el Atlántico", text: "8.364 km de océano hasta Brasil." },
+    ],
   },
   home: {
     rsvp: { title: "¿Vienes?" },
@@ -29,6 +54,26 @@ export const es: Translations = {
       timeLabel: "Hora",
       venueLabel: "Lugar",
       viewMap: "Ver en el mapa",
+    },
+    timeline: {
+      eyebrow: "Cronograma",
+      title: "Cómo será el día",
+      note: "Horarios orientativos: os avisaremos si cambia algo.",
+      items: [
+        { time: "16:00", title: "Llegada", text: "Recibimos a los invitados." },
+        { time: "16:30", title: "Ceremonia", text: "El momento del sí." },
+        { time: "17:30", title: "Cóctel", text: "Brindis, aperitivos y fotos." },
+        { time: "19:00", title: "Cena y fiesta", text: "A la brasileña, todo junto: la cena se sirve con la fiesta ya en marcha, hasta que el cuerpo aguante." },
+      ],
+    },
+    dress: {
+      eyebrow: "Código de vestimenta",
+      title: "Qué ponerse",
+      items: [
+        { label: "Estilo", value: "Formal", text: "Os pedimos que vengáis arreglados: traje, vestido largo o de cóctel." },
+        { label: "Clima", value: "16° – 30°", text: "A principios de octubre es primavera en Piracicaba: la tarde suele ser calurosa y la noche, más fresca. Traed algo ligero para abrigaros." },
+        { label: "Color", value: "Sin blanco", text: "Por favor, evitad el blanco y los tonos muy claros, como marfil, crema o beige claro. Ese día se los dejamos a la novia." },
+      ],
     },
     gifts: {
       label: "Regalos",

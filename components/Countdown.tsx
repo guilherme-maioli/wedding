@@ -52,7 +52,7 @@ export default function Countdown({ targetDate, labels }: Props) {
     <div className="flex gap-6 md:gap-8">
       {units.map(({ label, value }) => (
         <div key={label} className="flex flex-col items-center">
-          <span className="font-serif text-3xl lining-nums tabular-nums text-ink w-14 text-center">
+          <span className="font-sans text-3xl font-light lining-nums tabular-nums text-ink w-14 text-center">
             {value === undefined ? "–" : String(value).padStart(2, "0")}
           </span>
           <span className="font-sans text-sm text-ink-soft mt-1">

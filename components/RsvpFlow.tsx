@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Callas from "./Callas";
+import Monogram from "./Monogram";
 import { useLanguage } from "@/context/LanguageContext";
 
 type Step = "search" | "count" | "names" | "success";
@@ -91,7 +91,7 @@ export default function RsvpFlow() {
   if (isClosed) {
     return (
       <div className="text-center py-20 max-w-md mx-auto">
-        <p className="font-serif text-xl text-ink-soft">{t("rsvp.closed")}</p>
+        <p className="font-sans text-xl font-light text-ink-soft">{t("rsvp.closed")}</p>
       </div>
     );
   }
@@ -101,7 +101,7 @@ export default function RsvpFlow() {
     const message = t("rsvp.successMessage").replace("{name}", selected!.name);
     return (
       <div className="text-center max-w-md mx-auto">
-        <Callas className="mx-auto mb-6 w-40 text-[#7a7c52]" />
+        <Monogram className="mb-6 text-6xl text-brand" />
         <h2 className="font-serif text-4xl text-ink mb-4">{t("rsvp.successTitle")}</h2>
         <p className="font-sans text-ink-soft text-sm leading-relaxed mb-6">{message}</p>
         <div className="text-sm text-ink-soft space-y-1 text-left bg-limestone p-4 border border-line">

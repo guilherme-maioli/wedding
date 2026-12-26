@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Callas from "@/components/Callas";
 import ProgressBar from "@/components/ProgressBar";
 import ContributionForm from "@/components/ContributionForm";
 import { useLanguage } from "@/context/LanguageContext";
@@ -33,7 +32,7 @@ export default function GiftDetailContent({ gift }: Props) {
             {g.image_url ? (
               <Image src={g.image_url} alt={g.name} fill priority sizes="(max-width: 768px) 100vw, 500px" className="object-cover" />
             ) : (
-              <Callas paper="#f1e8de" className="absolute inset-0 m-auto w-1/2 text-brand-dark" />
+              <div className="absolute inset-0 bg-[url(/brand/toile.jpg)] bg-[length:420px_auto]" aria-hidden="true" />
             )}
           </div>
           </div>

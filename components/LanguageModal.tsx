@@ -23,7 +23,7 @@ export default function LanguageModal() {
         <h2 id="language-title" className="mt-6 text-3xl text-ink">
           {t("modal.title")}
         </h2>
-        <p className="mb-8 mt-1 font-serif text-xl italic text-ink-soft">{t("modal.subtitle")}</p>
+        <p className="mb-8 mt-1 font-sans text-lg font-light italic text-ink-soft">{t("modal.subtitle")}</p>
         <div className="flex flex-col gap-3">
           <button onClick={() => setLocale("pt-BR")} className="btn-brand">
             {t("modal.ptLabel")}

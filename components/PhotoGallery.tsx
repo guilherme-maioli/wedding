@@ -75,7 +75,7 @@ export default function PhotoGallery() {
           if (e.key === "ArrowRight") step(1);
           if (e.key === "ArrowLeft") step(-1);
         }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-[#2b1c16] p-0"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-[#2a2c24] p-0"
       >
         {photo && (
           <>
