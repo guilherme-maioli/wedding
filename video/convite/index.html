@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+{"id":"name1","type":"string","label":"Nome 1","default":"Jessica"},
+{"id":"name2","type":"string","label":"Nome 2","default":"Guilherme"},
+{"id":"headline","type":"string","label":"Chamada","default":"Vamos nos casar"},
+{"id":"date","type":"string","label":"Data","default":"2 de outubro de 2027, às 17h"},
+{"id":"venue","type":"string","label":"Local","default":"Fazenda Seringueira"},
+{"id":"paper","type":"color","label":"Cor do envelope","default":"#c9a48e"}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Convite</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300 700; font-style: normal; src: url("assets/fonts/cormorant.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300 700; font-style: italic; src: url("assets/fonts/cormorant-italic.woff2") format("woff2"); }
+:root { --paper: #c9a48e; --ivory: #fcf8f2; --ink: #4a3228; --brick: #96523c; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ebe1d6; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Cormorant Garamond", serif; color: var(--ink); }
+#ground { position: absolute; inset: 0; background:
+  linear-gradient(118deg, rgba(255,250,242,0) 22%, rgba(255,250,242,.75) 30%, rgba(255,250,242,.75) 47%, rgba(255,250,242,0) 53%, rgba(255,250,242,0) 58%, rgba(255,250,242,.6) 64%, rgba(255,250,242,.6) 76%, rgba(255,250,242,0) 83%), #e4d7c9; }
+#stage { position: absolute; inset: 0; perspective: 2600px; }
+.env { position: absolute; left: 140px; top: 420px; width: 800px; height: 1080px; }
+.env svg, .flap svg, #card svg.sheet { position: absolute; left: 0; top: 0; overflow: visible; }
+#env-back { z-index: 1; filter: drop-shadow(0 34px 38px rgba(84,52,36,.30)); }
+#flap-in-wrap { z-index: 2; }
+#card { opacity: 0; position: absolute; left: 180px; top: 440px; width: 720px; height: 1040px; z-index: 3; filter: drop-shadow(0 10px 18px rgba(84,52,36,.28)); }
+#env-front { z-index: 4; }
+#flap-out-wrap { z-index: 5; perspective: 2600px; }
+#flap-in-wrap { perspective: 2600px; }
+.flap { position: absolute; left: 0; width: 800px; }
+#flap-out { top: 0; height: 480px; transform-origin: 50% 0; }
+#flap-in { top: -480px; height: 480px; transform-origin: 50% 100%; opacity: 0; }
+#seal { position: absolute; left: 306px; top: 368px; width: 188px; height: 188px; }
+#card-copy { position: absolute; inset: 0; text-align: center; }
+#card-copy > * { position: absolute; left: 60px; width: 600px; }
+#headline { top: 104px; font-size: 44px; font-style: italic; font-weight: 400; line-height: 1.2; }
+#n1, #n2 { font-weight: 400; font-size: 132px; line-height: 1; letter-spacing: -.02em; }
+#n1 { top: 188px; } #amp { top: 306px; font-style: italic; font-weight: 300; font-size: 96px; line-height: 1; color: var(--brick); } #n2 { top: 392px; }
+#date { top: 566px; font-size: 42px; font-weight: 500; line-height: 1.2; }
+#venue { top: 620px; font-size: 42px; font-weight: 500; line-height: 1.2; }
+#flowers path { stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+#flowers { position: absolute; left: 200px; top: 700px; width: 320px; height: 290px; color: #7a7c52; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="calla" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path class="ln" d="M96 168C64 146 44 108 52 70C59 38 92 22 142 4C136 26 150 44 150 74C150 114 128 150 96 168Z"/>
+<path class="ln" d="M52 70C62 92 78 100 92 98C120 94 140 82 150 74"/>
+<path class="ln" d="M142 4C116 34 98 52 92 98"/>
+<path class="ln" d="M100 97C103 78 110 62 120 48C125 58 118 78 110 95"/>
+<path class="ln" d="M96 168C100 220 96 280 78 360"/>
+</g>
+<pattern id="liner" width="190" height="230" patternUnits="userSpaceOnUse">
+<rect width="190" height="230" fill="#f3e8dc"/>
+<use href="#calla" transform="translate(-6 6) scale(.52) rotate(8)" color="#b98d74" stroke-width="3.4"/>
+<use href="#calla" transform="translate(178 118) scale(-.52 .52) rotate(8)" color="#b98d74" stroke-width="3.4"/>
+</pattern>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#5b3524" stop-opacity=".16"/></linearGradient>
+<linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#5b3524" stop-opacity=".05"/><stop offset="1" stop-color="#5b3524" stop-opacity=".20"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3524" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".20"/></linearGradient>
+<radialGradient id="wax" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#b87058"/><stop offset=".55" stop-color="#96523c"/><stop offset="1" stop-color="#74392a"/></radialGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#4a2a1c" flood-opacity=".34"/></filter>
+</defs></svg>
+<div id="ground"></div>
+<div id="stage" data-layout-allow-overflow>
+  <div id="env-back" class="env part"><svg width="800" height="1080" viewBox="0 0 800 1080">
+    <path d="M0 0H800V1068Q800 1080 788 1080H12Q0 1080 0 1068Z" style="fill:var(--paper)"/>
+    <path d="M26 0H774V1040H26Z" fill="url(#liner)"/>
+    <path d="M26 0H774V1040H26Z" fill="#5b3524" opacity=".16"/>
+  </svg></div>
+  <div id="flap-in-wrap" class="env part"><div id="flap-in" class="flap"><svg width="800" height="480" viewBox="0 0 800 480">
+    <path d="M0 480H800L434 32Q400 -8 366 32Z" style="fill:var(--paper)"/>
+    <path d="M52 480H748L426 78Q400 48 374 78Z" fill="url(#liner)"/>
+  </svg></div></div>
+  <div id="card"><svg class="sheet" width="720" height="1040" viewBox="0 0 720 1040">
+    <path d="M20 20a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 40 0a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 -40 0a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40a20 20 0 0 1 0 -40Z" fill="#fcf8f2"/><path d="M37 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M77 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M117 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M157 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M197 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M237 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M277 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M317 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M357 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M397 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M437 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M477 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M517 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M557 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M597 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M637 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M677 22a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 40a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 80a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 120a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 160a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 200a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 240a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 280a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 320a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 360a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 400a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 440a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 480a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 520a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 560a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 600a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 640a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 680a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 720a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 760a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 800a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 840a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 880a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 920a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 960a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M695 1000a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M677 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M637 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M597 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M557 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M517 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M477 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M437 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M397 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M357 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M317 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M277 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M237 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M197 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M157 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M117 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M77 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M37 1018a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 1000a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 960a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 920a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 880a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 840a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 800a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 760a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 720a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 680a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 640a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 600a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 560a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 520a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 480a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 440a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 400a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 360a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 320a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 280a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 240a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 200a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 160a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 120a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 80a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M19 40a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" fill="#cdb29f"/></svg>
+    <div id="card-copy">
+      <p id="headline" data-var-text="headline">Vamos nos casar</p>
+      <p id="n1" data-var-text="name1">Jessica</p>
+      <p id="amp">&amp;</p>
+      <p id="n2" data-var-text="name2">Guilherme</p>
+      <p id="date" data-var-text="date">2 de outubro de 2027, às 17h</p>
+      <p id="venue" data-var-text="venue">Fazenda Seringueira</p>
+    </div>
+    <svg id="flowers" viewBox="0 0 320 290" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(8 66) rotate(-20) scale(.68)"><path id="f00" pathLength="100" d="M96 168C64 146 44 108 52 70C59 38 92 22 142 4C136 26 150 44 150 74C150 114 128 150 96 168Z" fill='#fcf8f2'/><path id="f01" pathLength="100" d="M52 70C62 92 78 100 92 98C120 94 140 82 150 74"/><path id="f02" pathLength="100" d="M142 4C116 34 98 52 92 98"/><path id="f03" pathLength="100" d="M100 97C103 78 110 62 120 48C125 58 118 78 110 95"/><path id="f04" pathLength="100" d="M96 168C100 220 96 280 78 360"/></g><g transform="translate(312 66) rotate(20) scale(-.68 .68)"><path id="f10" pathLength="100" d="M96 168C64 146 44 108 52 70C59 38 92 22 142 4C136 26 150 44 150 74C150 114 128 150 96 168Z" fill='#fcf8f2'/><path id="f11" pathLength="100" d="M52 70C62 92 78 100 92 98C120 94 140 82 150 74"/><path id="f12" pathLength="100" d="M142 4C116 34 98 52 92 98"/><path id="f13" pathLength="100" d="M100 97C103 78 110 62 120 48C125 58 118 78 110 95"/><path id="f14" pathLength="100" d="M96 168C100 220 96 280 78 360"/></g><g transform="translate(84 -4) scale(.8)"><path id="f20" pathLength="100" d="M96 168C64 146 44 108 52 70C59 38 92 22 142 4C136 26 150 44 150 74C150 114 128 150 96 168Z" fill='#fcf8f2'/><path id="f21" pathLength="100" d="M52 70C62 92 78 100 92 98C120 94 140 82 150 74"/><path id="f22" pathLength="100" d="M142 4C116 34 98 52 92 98"/><path id="f23" pathLength="100" d="M100 97C103 78 110 62 120 48C125 58 118 78 110 95"/><path id="f24" pathLength="100" d="M96 168C100 220 96 280 78 360"/></g></svg>
+  </div>
+  <div id="env-front" class="env part"><svg width="800" height="1080" viewBox="0 0 800 1080">
+    <g filter="url(#soft)"><path d="M0 0L386 430Q400 446 400 470V1080H12Q0 1080 0 1068Z" style="fill:var(--paper)"/></g>
+    <path d="M0 0L386 430Q400 446 400 470V1080H12Q0 1080 0 1068Z" fill="url(#gl)"/>
+    <path d="M800 0L414 430Q400 446 400 470V1080H788Q800 1080 800 1068Z" style="fill:var(--paper)"/>
+    <path d="M800 0L414 430Q400 446 400 470V1080H788Q800 1080 800 1068Z" fill="url(#gr)"/>
+    <g filter="url(#soft)"><path d="M4 1076L362 660Q400 618 438 660L796 1076Q792 1080 788 1080H12Q8 1080 4 1076Z" style="fill:var(--paper)"/></g>
+    <path d="M4 1076L362 660Q400 618 438 660L796 1076Q792 1080 788 1080H12Q8 1080 4 1076Z" fill="url(#gb)"/>
+  </svg></div>
+  <div id="flap-out-wrap" class="env part"><div id="flap-out" class="flap"><svg width="800" height="480" viewBox="0 0 800 480">
+    <g filter="url(#soft)"><path d="M0 0H800L434 448Q400 488 366 448Z" style="fill:var(--paper)"/></g>
+    <path d="M0 0H800L434 448Q400 488 366 448Z" fill="url(#gf)"/>
+  </svg>
+  <div id="seal"><svg width="188" height="188" viewBox="0 0 188 188">
+    <g filter="url(#soft)"><path d="M92 8C116 4 138 14 154 30C172 46 183 68 180 94C179 118 172 140 154 156C138 174 116 181 92 179C68 181 46 173 31 156C14 141 6 118 9 93C6 69 17 47 33 31C48 15 68 10 92 8Z" fill="url(#wax)"/></g>
+    <circle cx="94" cy="94" r="63" fill="#8a4835"/><circle cx="94" cy="94" r="63" fill="none" stroke="#c98a73" stroke-opacity=".7" stroke-width="2"/>
+    <text x="94" y="112" text-anchor="middle" font-family="Cormorant Garamond" font-size="54" font-weight="500" fill="#f3d9cb">J<tspan font-style="italic" font-size="42">&amp;</tspan>G</text>
+  </svg></div></div></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+// the card is hidden while the envelope is shut
+tl.set("#card", { opacity: 1 }, 0.62);
+// the envelope lands
+tl.fromTo("#stage", { scale: 1.07, rotation: -1.6 }, { scale: 1, rotation: 0, duration: 0.55, ease: "power3.out" }, 0);
+// the flap opens: the outside turns to its edge, then the lining comes over
+tl.fromTo("#flap-out", { rotationX: 0 }, { rotationX: 90, duration: 0.34, ease: "power2.in" }, 0.6);
+tl.set("#flap-out", { opacity: 0 }, 0.94);
+tl.set("#flap-in", { opacity: 1 }, 0.94);
+tl.fromTo("#flap-in", { rotationX: -90 }, { rotationX: 0, duration: 0.55, ease: "power3.out" }, 0.94);
+tl.fromTo(".part", { y: 0 }, { y: 150, duration: 0.75, ease: "power2.inOut" }, 0.6);
+tl.fromTo("#card", { y: 0, scale: 1 }, { y: 150, duration: 0.75, ease: "power2.inOut" }, 0.6);
+// the card rises while the envelope falls away
+tl.to("#card", { y: 0, duration: 1.0, ease: "power2.inOut" }, 1.35);
+tl.to(".part", { y: 2150, duration: 1.05, ease: "power2.in" }, 1.35);
+tl.to("#card", { scale: 1.17, duration: 0.75, ease: "power3.out" }, 2.12);
+tl.set(".part", { opacity: 0 }, 2.42);
+// the flowers are drawn
+tl.to("#flowers path", { strokeDashoffset: 0, autoRound: false, duration: 0.8, stagger: 0.03, ease: "power1.inOut" }, 2.15);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
