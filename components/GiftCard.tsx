@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { formatCurrency } from "@/lib/utils";
+import Callas from "./Callas";
+import ProgressBar from "./ProgressBar";
 import type { GiftWithProgress } from "@/lib/types";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -14,62 +15,36 @@ export default function GiftCard({ gift }: Props) {
   const { t } = useLanguage();
 
   return (
-    <div className="border border-stone-100 bg-white flex flex-col group">
-      <div className="relative aspect-square overflow-hidden bg-stone-50">
+    <Link href={`/lista/${gift.id}`} className="group flex flex-col">
+      <div className="relative aspect-square overflow-hidden bg-limestone">
         {gift.image_url ? (
           <Image
             src={gift.image_url}
-            alt={gift.name}
+            alt=""
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            sizes="(max-width: 768px) 50vw, 320px"
+            className="object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-stone-300 font-serif text-4xl">
-            ♡
-          </div>
+          <Callas paper="#f1e8de" className="absolute inset-0 m-auto w-1/2 text-brand-dark" />
         )}
         {gift.is_complete && (
-          <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
-            <span className="font-sans text-xs tracking-widest uppercase text-brand font-semibold">
-              {t("gifts.goalReached")}
-            </span>
-          </div>
+          <span className="absolute inset-x-0 bottom-0 bg-ivory/95 py-2 text-center text-sm text-brick">
+            {t("gifts.goalReached")}
+          </span>
         )}
       </div>
 
-      <div className="p-4 flex flex-col flex-1">
-        {gift.category && (
-          <p className="font-sans text-[10px] tracking-widest uppercase text-brand mb-1">
-            {gift.category}
-          </p>
-        )}
-        <h3 className="font-serif text-lg text-stone-700 mb-1">{gift.name}</h3>
-        {gift.description && (
-          <p className="font-sans text-xs text-stone-400 mb-3 line-clamp-2 flex-1">
-            {gift.description}
-          </p>
-        )}
-
-        <div className="mt-auto">
-          <div className="flex justify-between font-sans text-xs text-stone-400 mb-1">
-            <span>{formatCurrency(gift.contributed_amount)} {t("gifts.contributed")}</span>
-            <span>{formatCurrency(gift.target_amount)}</span>
-          </div>
-          <div className="w-full h-1 bg-stone-100 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-brand rounded-full transition-all duration-500"
-              style={{ width: `${Math.min(gift.percentage, 100)}%` }}
-            />
-          </div>
-
-          <Link
-            href={`/lista/${gift.id}`}
-            className="btn-outline w-full text-center mt-4 block text-xs"
-          >
-            {t("gifts.contribute")}
-          </Link>
-        </div>
+      <h2 className="mt-4 text-2xl font-medium leading-tight text-ink group-hover:text-brick">{gift.name}</h2>
+      {gift.description && (
+        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-soft">{gift.description}</p>
+      )}
+      <div className="mt-auto pt-4">
+        <ProgressBar contributed={gift.contributed_amount} target={gift.target_amount} />
+        <span className="btn-outline mt-4 w-full group-hover:bg-brick group-hover:text-ivory">
+          {t("gifts.contribute")}
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }

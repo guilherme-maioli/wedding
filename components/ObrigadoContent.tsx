@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -22,22 +23,29 @@ export default function ObrigadoContent({ contribution }: Props) {
     : t("thanks.message");
 
   return (
-    <div className="text-center max-w-md">
-      <div className="w-16 h-16 rounded-full border border-brand flex items-center justify-center mx-auto mb-6 font-serif text-3xl text-brand">
-        ♡
+    <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-16">
+      <div className="relative aspect-[4/3] md:aspect-[4/5]">
+        <Image
+          src="/fotos/web/84.jpg"
+          alt={t("photos.alt.84")}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 480px"
+          className="object-cover object-[50%_35%]"
+        />
+        <div className="scallop absolute inset-x-0 -bottom-px rotate-180 text-ivory" />
       </div>
-
-      <h1 className="font-serif text-4xl text-stone-700 mb-4">{t("thanks.title")}</h1>
-
-      <p className="font-sans text-stone-500 text-sm leading-relaxed mb-8">{message}</p>
-
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <Link href="/lista" className="btn-outline">
-          {t("thanks.backToList")}
-        </Link>
-        <Link href="/" className="btn-brand">
-          {t("thanks.backToHome")}
-        </Link>
+      <div>
+        <h1 className="section-title">{t("thanks.title")}</h1>
+        <p className="mb-8 mt-4 text-lg leading-relaxed text-ink-soft">{message}</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link href="/" className="btn-brand">
+            {t("thanks.backToHome")}
+          </Link>
+          <Link href="/lista" className="btn-outline">
+            {t("thanks.backToList")}
+          </Link>
+        </div>
       </div>
     </div>
   );

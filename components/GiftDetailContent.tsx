@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import Callas from "@/components/Callas";
 import ProgressBar from "@/components/ProgressBar";
 import ContributionForm from "@/components/ContributionForm";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,35 +18,35 @@ export default function GiftDetailContent({ gift }: Props) {
   const g = localizedGift(gift, locale);
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-5xl mx-auto">
       <Link
         href="/lista"
-        className="font-sans text-xs tracking-widest uppercase text-stone-400 hover:text-brand transition-colors mb-8 inline-flex items-center gap-2"
+        className="link mb-6 inline-block py-2"
       >
         {t("giftDetail.back")}
       </Link>
 
-      <div className="bg-white border border-stone-100 mt-4">
-        <div className="grid md:grid-cols-2">
-          <div className="relative aspect-square bg-stone-50">
+      <div className="mt-2">
+        <div className="grid items-start gap-8 md:grid-cols-2 md:gap-12">
+          <div className="md:sticky md:top-24">
+          <div className="relative aspect-square bg-limestone">
             {g.image_url ? (
-              <Image src={g.image_url} alt={g.name} fill className="object-cover" />
+              <Image src={g.image_url} alt={g.name} fill priority sizes="(max-width: 768px) 100vw, 500px" className="object-cover" />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-stone-200 font-serif text-6xl">
-                ♡
-              </div>
+              <Callas paper="#f1e8de" className="absolute inset-0 m-auto w-1/2 text-brand-dark" />
             )}
           </div>
+          </div>
 
-          <div className="p-8 flex flex-col">
+          <div className="flex flex-col">
             {g.category && (
-              <p className="font-sans text-[10px] tracking-widest uppercase text-brand mb-2">
+              <p className="mb-2 text-sm text-ink-soft">
                 {g.category}
               </p>
             )}
-            <h1 className="font-serif text-3xl text-stone-700 mb-3">{g.name}</h1>
+            <h1 className="mb-3 text-4xl leading-tight text-ink">{g.name}</h1>
             {g.description && (
-              <p className="font-sans text-sm text-stone-400 leading-relaxed mb-6">
+              <p className="mb-6 text-base leading-relaxed text-ink-soft">
                 {g.description}
               </p>
             )}

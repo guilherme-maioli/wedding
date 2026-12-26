@@ -45,7 +45,7 @@ function PaymentForm({ amount, t }: { amount: number; t: (k: string) => string }
   return (
     <form onSubmit={handleSubmit}>
       <PaymentElement options={{ layout: "tabs" }} />
-      {error && <p className="text-red-500 font-sans text-xs mt-3">{error}</p>}
+      {error && <p className="text-base text-red-700 mt-3">{error}</p>}
       <button
         type="submit"
         disabled={!stripe || loading}
@@ -113,7 +113,7 @@ export default function ContributionForm({ gift }: Props) {
           appearance: {
             theme: "stripe",
             variables: {
-              colorPrimary: "#c9a48e",
+              colorPrimary: "#96523c",
               fontFamily: "Lato, system-ui, sans-serif",
               borderRadius: "0px",
             },
@@ -121,14 +121,14 @@ export default function ContributionForm({ gift }: Props) {
         }}
       >
         <div className="mb-4">
-          <p className="font-sans text-xs text-stone-400">
+          <p className="text-sm text-ink-soft">
             {t("giftDetail.form.contributing")} {formatCurrency(formData.amount)}{" "}
             {t("giftDetail.form.for")}{" "}
-            <strong className="text-stone-600">{localGift.name}</strong>
+            <strong className="text-ink">{localGift.name}</strong>
           </p>
           <button
             onClick={() => setStep("form")}
-            className="font-sans text-xs text-brand hover:underline mt-1"
+            className="link py-2 text-sm mt-1"
           >
             {t("giftDetail.form.changeAmount")}
           </button>
@@ -141,7 +141,7 @@ export default function ContributionForm({ gift }: Props) {
   return (
     <form onSubmit={handleFormSubmit} className="space-y-4">
       <div>
-        <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
+        <label className="label">
           {t("giftDetail.form.name")}
         </label>
         <input
@@ -149,13 +149,13 @@ export default function ContributionForm({ gift }: Props) {
           required
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand"
+          className="field"
           placeholder={t("giftDetail.form.name").replace(" *", "")}
         />
       </div>
 
       <div>
-        <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
+        <label className="label">
           {t("giftDetail.form.email")}
         </label>
         <input
@@ -163,13 +163,13 @@ export default function ContributionForm({ gift }: Props) {
           required
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand"
+          className="field"
           placeholder="seu@email.com"
         />
       </div>
 
       <div>
-        <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
+        <label className="label">
           {t("giftDetail.form.amount")}
         </label>
         <input
@@ -180,27 +180,27 @@ export default function ContributionForm({ gift }: Props) {
           step={1}
           value={formData.amount}
           onChange={(e) => setFormData({ ...formData, amount: Number(e.target.value) })}
-          className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand"
+          className="field"
         />
-        <p className="font-sans text-[10px] text-stone-400 mt-1">
+        <p className="font-sans text-sm text-ink-soft mt-1">
           {t("giftDetail.form.amountHint")} {formatCurrency(maxAmount)}
         </p>
       </div>
 
       <div>
-        <label className="font-sans text-xs tracking-widest uppercase text-stone-400 block mb-1">
+        <label className="label">
           {t("giftDetail.form.message")}
         </label>
         <textarea
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full border border-stone-200 px-4 py-2 font-sans text-sm text-stone-700 focus:outline-none focus:border-brand resize-none"
+          className="field resize-none"
           rows={3}
           placeholder={t("giftDetail.form.messagePlaceholder")}
         />
       </div>
 
-      {error && <p className="text-red-500 font-sans text-xs">{error}</p>}
+      {error && <p className="text-base text-red-700">{error}</p>}
 
       <button type="submit" disabled={loading} className="btn-brand w-full">
         {loading ? t("giftDetail.form.submitting") : t("giftDetail.form.submit")}
