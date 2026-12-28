@@ -188,3 +188,6 @@
 }
 .dress-card::before { inset: 12px; }
 .dress-card::after { inset: 16px; }
+
+/* FAQ: hide the default disclosure marker (Safari draws its own). */
+.faq > summary::-webkit-details-marker { display: none; }
