@@ -63,7 +63,8 @@ export const es: Translations = {
         { time: "16:00", title: "Llegada", text: "Recibimos a los invitados." },
         { time: "16:30", title: "Ceremonia", text: "El momento del sí." },
         { time: "17:30", title: "Cóctel", text: "Brindis, aperitivos y fotos." },
-        { time: "19:00", title: "Cena y fiesta", text: "A la brasileña, todo junto: la cena se sirve con la fiesta ya en marcha, hasta que el cuerpo aguante." },
+        { time: "18:30", title: "Cena y fiesta", text: "A la brasileña, todo junto: la cena se sirve con la fiesta ya en marcha." },
+        { time: "23:30", title: "Fin de la fiesta", text: "Última canción y despedida." },
       ],
     },
     dress: {
@@ -74,6 +75,19 @@ export const es: Translations = {
         { label: "Clima", value: "16° – 30°", text: "A principios de octubre es primavera en Piracicaba: la tarde suele ser calurosa y la noche, más fresca. Traed algo ligero para abrigaros." },
         { label: "Color", value: "Sin blanco", text: "Por favor, evitad el blanco y los tonos muy claros, como marfil, crema o beige claro. Ese día se los dejamos a la novia." },
       ],
+    },
+    faq: {
+      eyebrow: "Dudas",
+      title: "Preguntas frecuentes",
+      items: [
+        { q: "¿Pueden venir niños?", a: "¡Claro! Los niños son bienvenidos. Al confirmar asistencia, contadlos en el número de personas." },
+        { q: "¿Puedo llevar acompañante?", a: "Cada invitación indica cuántas personas incluye, lo verás al buscar tu nombre cuando confirmes asistencia. Recuerda que invitado no invita." },
+        { q: "¿Hasta cuándo puedo confirmar?", a: "Hasta el 2 de agosto de 2027. Nos ayuda muchísimo para organizarlo todo.", link: "rsvp" },
+        { q: "¿Cómo llego al Espaço Seringueira?", a: "Cada invitado va por su cuenta. Desde Piracicaba se llega fácilmente en coche, taxi, Uber o 99. Si venís en coche, el lugar tiene aparcamiento para los invitados. La ubicación exacta está en el mapa.", link: "map" },
+        { q: "¿Y para volver?", a: "Os recomendamos pedir un Uber o 99 al terminar, o reservar un taxi con antelación. Y si vais a beber, mejor no conducir." },
+        { q: "¿Hay lista de regalos?", a: "¡Sí! Si os apetece tener un detalle con nosotros, aquí tenéis nuestra lista.", link: "gifts" },
+      ],
+      links: { rsvp: "Confirmar asistencia", map: "Ver en el mapa", gifts: "Ver la lista de regalos" },
     },
     gifts: {
       label: "Regalos",

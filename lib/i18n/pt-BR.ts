@@ -61,7 +61,8 @@ export const ptBR = {
         { time: "16:00", title: "Chegada", text: "Recepção dos convidados." },
         { time: "16:30", title: "Cerimônia", text: "O momento do sim." },
         { time: "17:30", title: "Coquetel", text: "Brinde, petiscos e fotos." },
-        { time: "19:00", title: "Jantar e festa", text: "Tudo junto, do jeito brasileiro: o jantar é servido com a festa já rolando, até altas horas." },
+        { time: "18:30", title: "Jantar e festa", text: "Tudo junto, do jeito brasileiro: o jantar é servido com a festa já rolando." },
+        { time: "23:30", title: "Fim da festa", text: "Última música e despedida." },
       ],
     },
     dress: {
@@ -72,6 +73,19 @@ export const ptBR = {
         { label: "Clima", value: "16° – 30°", text: "No início de outubro é primavera em Piracicaba: a tarde costuma ser quente e a noite, mais fresca. Tragam algo leve para se agasalhar." },
         { label: "Cor", value: "Sem branco", text: "Por favor, evitem o branco e tons muito claros, como off-white, creme ou bege claro. Nesse dia, eles ficam para a noiva." },
       ],
+    },
+    faq: {
+      eyebrow: "Dúvidas",
+      title: "Perguntas frequentes",
+      items: [
+        { q: "Crianças podem ir?", a: "Claro! As crianças são muito bem-vindas. Ao confirmar presença, incluam elas no número de pessoas." },
+        { q: "Posso levar acompanhante?", a: "Cada convite indica quantas pessoas inclui, você verá isso ao buscar seu nome quando confirmar presença. Lembre-se de que convidado não convida." },
+        { q: "Até quando posso confirmar?", a: "Até 2 de agosto de 2027. Isso nos ajuda muito a organizar tudo.", link: "rsvp" },
+        { q: "Como chego ao Espaço Seringueira?", a: "Cada convidado vai por conta própria. De Piracicaba dá para chegar facilmente de carro, táxi, Uber ou 99. Se vierem de carro, o local tem estacionamento para os convidados. A localização exata está no mapa.", link: "map" },
+        { q: "E para voltar?", a: "Recomendamos chamar um Uber ou 99 no fim da festa, ou reservar um táxi com antecedência. E se for beber, melhor não dirigir." },
+        { q: "Tem lista de presentes?", a: "Sim! Se quiserem nos dar um mimo, aqui está a nossa lista.", link: "gifts" },
+      ],
+      links: { rsvp: "Confirmar presença", map: "Ver no mapa", gifts: "Ver a lista de presentes" },
     },
     gifts: {
       label: "Presentear",
@@ -149,7 +163,7 @@ export const ptBR = {
   rsvp: {
     pageTitle: "Confirmação de Presença",
     pageSubtitle: "Confirme sua presença no nosso casamento",
-    deadline: "Por favor, confirme sua presença até 1º de agosto de 2027.",
+    deadline: "Por favor, confirme sua presença até 2 de agosto de 2027.",
     searchLabel: "Seu nome, como está no convite",
     searchMinChars: "Digite ao menos 2 letras para buscar",
     people: "pessoas",

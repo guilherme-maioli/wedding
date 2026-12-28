@@ -34,9 +34,9 @@ export function GET(request: Request) {
     "BEGIN:VEVENT",
     "UID:casamento-jessica-guilherme-20271002",
     `DTSTAMP:${stamp}`,
-    // 2 Oct 2027, 16:00 to midnight in Piracicaba (UTC-3).
+    // 2 Oct 2027, 16:00 to 23:30 in Piracicaba (UTC-3).
     "DTSTART:20271002T190000Z",
-    "DTEND:20271003T030000Z",
+    "DTEND:20271003T023000Z",
     `SUMMARY:${esc(t.summary)}`,
     `LOCATION:${esc("Espaço Seringueira, Piracicaba - SP, Brasil")}`,
     "GEO:-22.7939981;-47.6470158",

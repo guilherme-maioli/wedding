@@ -10,7 +10,10 @@ import { useLanguage } from "@/context/LanguageContext";
 const MAP_URL =
   "https://www.google.com/maps/place/Espa%C3%A7o+Seringueira/@-22.7939981,-47.6470158,17z/data=!3m1!4b1!4m6!3m5!1s0x94c63a619a9c3ae9:0x5fdf76798d7e7be8!8m2!3d-22.7939981!4d-47.6470158!16s%2Fg%2F11btwvs_v0";
 
-// Line drawings for the order of the day: arrival, rings, two glasses, dinner with music.
+// Each FAQ row, in the order of home.faq.items, with the link (if any) shown under its answer.
+const FAQ_LINKS = [null, null, "rsvp", "map", null, "gifts"] as const;
+
+// Line drawings for the order of the day: arrival, rings, two glasses, dinner with music, moon.
 const TIMELINE_ICONS = [
   <g key="a">
     <path d="M20 33s-9-8.6-9-15.5a9 9 0 0 1 18 0C29 24.4 20 33 20 33Z" />
@@ -31,6 +34,10 @@ const TIMELINE_ICONS = [
     <path d="M31.5 9.5v9.2" />
     <circle cx="29.6" cy="19.2" r="1.9" />
     <path d="M31.5 9.5l3-1v3l-3 1" />
+  </g>,
+  <g key="e">
+    <path d="M27 27.5A10 10 0 1 1 19.5 10a8 8 0 0 0 7.5 17.5Z" />
+    <path d="M28 9.5v3M26.5 11h3M31.5 16.5v2M30.5 17.5h2" />
   </g>,
 ];
 
@@ -87,7 +94,7 @@ export default function HomeContent() {
           <p className="font-sans text-xs uppercase tracking-[0.3em] text-brand-dark">{t("home.timeline.eyebrow")}</p>
           <h2 id="timeline-title" className="section-title mt-2">{t("home.timeline.title")}</h2>
         </div>
-        <ol className="relative mx-auto mt-12 grid max-w-md gap-9 md:mt-14 md:max-w-5xl md:grid-cols-4 md:gap-6">
+        <ol className="relative mx-auto mt-12 grid max-w-md gap-9 md:mt-14 md:max-w-6xl md:grid-cols-5 md:gap-6">
           {TIMELINE_ICONS.map((icon, i) => (
             <li key={i} className="relative grid grid-cols-[3.5rem_1fr] items-start gap-x-5 md:flex md:flex-col md:items-center md:text-center">
               {/* Thread to the next step: down on phones, across on desktop. */}
@@ -157,6 +164,38 @@ export default function HomeContent() {
         <Link href="/confirmacao" className="btn-brand">
           {t("nav.rsvp")}
         </Link>
+      </section>
+
+      {/* Questions guests ask: native disclosure rows; several can be open at once. */}
+      <section id="dudas" aria-labelledby="faq-title" className="scroll-mt-16 bg-sand px-6 py-20 md:py-28">
+        <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-12">
+          <div className="md:sticky md:top-28">
+            <p className="font-sans text-xs uppercase tracking-[0.3em] text-brand-dark">{t("home.faq.eyebrow")}</p>
+            <h2 id="faq-title" className="section-title mt-2">{t("home.faq.title")}</h2>
+          </div>
+          <div className="border-t border-brand-light">
+            {FAQ_LINKS.map((link, i) => (
+              <details key={i} className="faq group border-b border-brand-light">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-sans text-lg text-ink transition-colors hover:text-brick md:text-xl">
+                  {t(`home.faq.items.${i}.q`)}
+                  <span aria-hidden="true" className="relative h-3.5 w-3.5 shrink-0 text-brand">
+                    <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
+                    <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current transition-transform duration-300 group-open:rotate-90 group-open:scale-y-0" />
+                  </span>
+                </summary>
+                <div className="pb-6 pr-10">
+                  <p className="font-sans text-base font-light leading-relaxed text-ink-soft">{t(`home.faq.items.${i}.a`)}</p>
+                  {link === "map" && (
+                    <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block py-1">{t("home.faq.links.map")}</a>
+                  )}
+                  {(link === "rsvp" || link === "gifts") && (
+                    <Link href={link === "rsvp" ? "/confirmacao" : "/lista"} className="link mt-3 inline-block py-1">{t(`home.faq.links.${link}`)}</Link>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="bg-brand-dark px-6 py-20 md:py-28">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const START = "20271002T190000Z";
-const END = "20271003T030000Z";
+const END = "20271003T023000Z";
 const LOCATION = "Espaço Seringueira, Piracicaba - SP, Brasil";
 
 /** "Add to calendar": Google Calendar, or the .ics file for Apple Calendar and Outlook. */
